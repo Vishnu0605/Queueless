@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Queueless | Login</title>
+    <link rel="icon" href="qlogo.png">
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body {
+            background-image: url(bg-login.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 35px;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            font-size: 12px;
+            color: #2559ca;
+        }
+
+        nav a {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 15px;
+            color: #1F2937;
+        }
+
+        nav a:hover {
+            color: #51bef1;
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 10px;
+        }
+
+        .box {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 5px;
+            color: #1F2937;
+            width: auto;
+            height: auto;
+            box-shadow: 5px 1px 15px rgba(0, 0, 0, 0.25);
+            padding: 15px;
+            margin-left: 39.5%;
+            margin-right: 39.5%;
+            position: relative;
+            background-color: white;
+        }
+
+        .box:hover {
+            box-shadow: 1px 3px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .box h3 {
+            font-size: 20px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .box h5.input {
+            font-size: 14px;
+            text-align: left;
+            padding: 12px;
+        }
+
+        .box p {
+            font-size: 15px;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .box form {
+            width: 80%;
+            margin-right: 10px;
+        }
+
+        .box .forgot-password,
+        .box .sign-up {
+            font-size: 14px;
+            margin-bottom: 5px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        input {
+            width: 100%;
+            height: 35px;
+            margin: 10px;
+            border: 1px solid #1F2937;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .box button {
+            width: 30%;
+            height: 35px;
+            margin: 10px;
+            border: 1px solid #1F2937;
+            border-radius: 8px;
+            background: radial-gradient(circle, rgb(255, 255, 255), rgb(177, 246, 255));
+            color: rgb(0, 0, 0);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 85px;
+            transform: scale(1);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .box button:hover {
+            background: rgb(27, 187, 235);
+            transform: scale(1.05);
+        }
+
+        .forgot-password a,
+        .sign-up a {
+            text-decoration: none;
+            color: #ff0000;
+        }
+
+        .forgot-password a:hover,
+        .sign-up a:hover {
+            color: #1900ff;
+            text-decoration: underline;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 35px;
+        }
+
+        @media (max-width:568px) {
+
+            header {
+                flex-direction: row;
+                padding: 15px;
+                text-align: left;
+            }
+
+            .logo {
+                justify-content: left;
+                font-size: 10px;
+            }
+
+            nav {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                margin: 10px;
+
+            }
+
+            nav a {
+                margin-top: 20px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 25px 15px;
+            }
+
+            .box {
+                width: 100%;
+                max-width: 320px;
+                height: auto;
+                margin: 0;
+                padding: 20px 15px;
+            }
+
+            .box h3 {
+                font-size: 22px;
+            }
+
+            .box p,
+            .box .forgot-password,
+            .box .sign-up {
+                font-size: 14px;
+            }
+
+            .box table {
+                width: 100%;
+                margin: 0;
+            }
+
+            input {
+                width: 100%;
+                height: 40px;
+                margin: 9px 0;
+                font-size: 14px;
+                box-sizing: border-box;
+            }
+
+            .box button {
+                width: 35%;
+                height: 40px;
+                margin: 10px;
+                font-size: 15px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-left: 75px;
+            }
+
+            .footer {
+                text-align: center;
+                padding: 15px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="qlogo.png" width="50px">
+            <h1>less</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="container">
+        <section class="box">
+            <h3>Queueless</h3>
+            <p>Welcome to Queueless! Please log in to your account.</p><br>
+            <form id="login-form">
+                <table>
+                    <tr>
+                        <td>
+                            <h5>Email ID</h5>
+                        </td>
+                        <td><input type="email" id="email" placeholder="Enter your Email"></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h5>Password</h5>
+                        </td>
+                        <td><input type="password" id="password" placeholder="Enter your Password"></td>
+                    </tr>
+                </table>
+                <button type="submit">Login</button>
+            </form>
+            <p class="forgot-password">Forgot your password? <a href="#">Click here</a></p>
+            <p class="sign-up">Don't have an account? <a href="register.html">Sign up</a></p>
+        </section>
+    </section>
+
+    <hr>
+    <div class="footer">
+        <p>&copy; 2026 QueueLess Pvt. Ltd. | All Rights Reserved</p>
+    </div>
+
+    <script>
+        document.getElementById("login-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            const user = JSON.parse(localStorage.getItem("user"));
+
+            if (user && user.email === email && user.password === password) {
+                alert("Login successful!");
+                localStorage.setItem("loggedIn", "true");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Invalid email or password. Please try again.");
+            }
+        });
+    </script>
+
+</body>
+
+</html>

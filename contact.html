@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Queueless | Contact Us</title>
+    <link rel="icon" href="qlogo.png">
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body {
+            background-image: url(bg-index.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 35px;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            font-size: 12px;
+            color: #2559ca;
+        }
+
+        #loggedIn {
+            font-family: "Poppins", sans-serif;
+            font-size: 16px;
+            gap: 5px;
+            color: #1F2937;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 15px;
+            color: #1F2937;
+        }
+
+        nav a:hover {
+            color: #51bef1;
+            text-decoration: underline;
+        }
+
+        nav a.active {
+            color: #2563EB;
+        }
+
+        .contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: left;
+            padding: 30px 120px;
+        }
+
+        .left {
+            width: 45%;
+            text-align: left;
+        }
+
+        .right {
+            width: 45%;
+        }
+
+        .profile-form {
+            display: flex;
+            flex-direction: column;
+            width: 450px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .profile-form:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transform: translatey(-2px);
+        }
+
+        .profile-form h2,
+        p {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+
+        .profile-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .profile-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .profile-form input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Readonly Input */
+        .profile-form input:read-only {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        /* Button Container */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Edit Button */
+        #submit {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        #submit:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 35px;
+        }
+
+        @media (max-width: 568px) {
+
+            header {
+                flex-direction: row;
+                align-items: center;
+                text-align: center;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .logo {
+                justify-content: center;
+                font-size: 10px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: center;
+                gap: 7px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 10px;
+            }
+
+            #loggedIn {
+                justify-content: center;
+                font-size: 12px;
+            }
+
+            #loggedIn img {
+                width: 25px;
+            }
+
+            .contact {
+                flex-direction: column;
+                padding: 20px;
+                gap: 25px;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+            }
+
+            .left {
+                text-align: center;
+            }
+
+            .profile-form {
+                width: 75%;
+                margin: 20px auto;
+                padding: 20px;
+            }
+
+            .profile-form h2 {
+                font-size: 22px;
+            }
+
+            .profile-form p {
+                font-size: 14px;
+            }
+
+            .profile-form label {
+                font-size: 14px;
+            }
+
+            .profile-form input {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            #submit {
+                width: 100%;
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            .footer {
+                text-align: center;
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="qlogo.png" width="50px">
+            <h1>less</h1>
+        </div>
+        <div id="loggedIn">
+            <img src="profile.png" width="40px"><span id="userName"></span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="index.html" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <section class="contact">
+        <div class="left">
+            <form class="profile-form" id="profile-form">
+                <h2>Contact Us</h2>
+                <p>Need Help? We'd like to hear from you!</p>
+
+                <label>Full Name</label>
+                <input type="text" id="fullname">
+
+                <label>Email</label>
+                <input type="email" id="email">
+
+                <label>Subject</label>
+                <input type="text" id="subject">
+
+                <label>Message</label>
+                <input type="textarea" id="msg">
+
+                <div class="button-group">
+                    <button type="submit" id="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="right">
+            <form class="profile-form" id="profile-form">
+                <h2>Contact Information</h2>
+                <p>Feel free to reach out to us through any of the following methods</p>
+
+                <p>📍 Madurai, Tamil Nadu</p>
+
+                <p>📞 +91 9876543210</p>
+
+                <p>📧 support@queueless.com</p>
+
+                <p>🕒 Mon - Sat : 9 AM - 6 PM</p>
+
+
+            </form>
+        </div>
+    </section>
+
+    <hr>
+    <div class="footer">
+        <p>&copy; 2026 QueueLess Pvt. Ltd. | All Rights Reserved</p>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem("user"));
+
+        if (user) {
+            document.getElementById("userName").innerHTML = user.email;
+            document.getElementById("fullname").value = user.fullName;
+            document.getElementById("email").value = user.email;
+        }
+
+        // Save Button
+        document.getElementById("saveBtn").addEventListener("click", function (e) {
+            e.preventDefault();
+            const updatedUser = {
+                fullName: document.getElementById("fullname").value,
+                mobileNumber: document.getElementById("mobile").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("pass").value
+            };
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Queueless | Register</title>
+    <link rel="icon" href="qlogo.png">
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body {
+            background-image: url(bg-login.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 35px;
+        }
+
+        .logo {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            font-size: 12px;
+            color: #2559ca;
+        }
+
+        nav a {
+            font-family: "Poppins", sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            margin: 15px;
+            color: #1F2937;
+        }
+
+        nav a:hover {
+            color: #51bef1;
+            text-decoration: underline;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 10px;
+        }
+
+        .box {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            flex-direction: column;
+            border-radius: 10px;
+            color: #1F2937;
+            width: auto;
+            height: auto;
+            box-shadow: 5px 1px 15px rgba(0, 0, 0, 0.25);
+            padding: 10px;
+            margin-left: 38.8%;
+            margin-right: 39%;
+            position: relative;
+            background-color: white;
+        }
+
+        .box:hover {
+            box-shadow: 10px 3px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .box h3 {
+            font-size: 20px;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .box h5.input {
+            font-size: 14px;
+            text-align: left;
+            padding: 12px;
+        }
+
+        .box table {
+            width: 100%;
+            margin-right: 10px;
+            padding: 10px;
+        }
+
+        .box p {
+            font-size: 15px;
+            text-align: center;
+            padding: 12px;
+        }
+
+        input {
+            width: 100%;
+            height: 35px;
+            margin: 10px;
+            border: 1px solid #1F2937;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .box button {
+            width: 20%;
+            height: 35px;
+            margin: 10px;
+            border: 1px solid #1F2937;
+            border-radius: 8px;
+            background: radial-gradient(circle, rgb(255, 255, 255), rgb(177, 246, 255));
+            color: rgb(0, 0, 0);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-left: 125px;
+            transform: scale(1);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .box button:hover {
+            background: rgb(27, 187, 235);
+            transform: scale(1.05);
+        }
+
+        .sign-up a {
+            text-decoration: none;
+            color: #ff0000;
+        }
+
+        .sign-up a:hover {
+            color: #1900ff;
+            text-decoration: underline;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 35px;
+        }
+
+        @media (max-width:568px) {
+
+            header {
+                flex-direction: row;
+                text-align: left;
+                padding: 15px;
+            }
+
+            .logo {
+                justify-content: flex-start;
+                font-size: 10px;
+            }
+
+            nav {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+            }
+
+            nav a {
+                margin: 15px;
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .box {
+                width: 100%;
+                max-width: 320px;
+                height: auto;
+                margin: 0;
+                padding: 20px 15px;
+            }
+
+            .box h3 {
+                font-size: 22px;
+            }
+
+            .box p {
+                font-size: 14px;
+            }
+
+            .box table {
+                width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+
+            input {
+                width: 100%;
+                height: 40px;
+                margin: 8px 0;
+                box-sizing: border-box;
+            }
+
+            .box button {
+                width: 30%;
+                height: 40px;
+                font-size: 15px;
+                margin-top: 15px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin-left: 95px;
+            }
+
+            .sign-up {
+                text-align: center;
+                font-size: 13px;
+            }
+
+            .footer {
+                text-align: center;
+                font-size: 14px;
+                padding: 15px;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="qlogo.png" width="50px">
+            <h1>less</h1>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="container">
+        <section class="box">
+            <h3>Queueless</h3>
+            <p>Welcome to Queueless! Please sign up for an account.</p>
+            <form id="register-form">
+                <table>
+                    <tr>
+                        <td>
+                            <h5>Full Name :</h5>
+                        </td>
+                        <td><input type="text" id="full-name" placeholder="Enter your Name" required></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h5>Mobile Number :</h5>
+                        </td>
+                        <td><input type="number" id="mobile-number" placeholder="Enter your Mobile Number" required>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h5>Email ID :</h5>
+                        </td>
+                        <td><input type="email" id="email" placeholder="Enter your Email" required></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h5>Password :</h5>
+                        </td>
+                        <td><input type="password" id="password" placeholder="Enter your Password" required></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <h5>Confirm Password :</h5>
+                        </td>
+                        <td><input type="password" id="confirm-password" placeholder="Confirm your Password" required>
+                        </td>
+                    </tr>
+                </table>
+                <button type="submit">Sign Up</button><br>
+            </form>
+            <p class="sign-up">Already have an account? <a href="login.html">Log in</a></p>
+        </section>
+    </section>
+    <hr>
+    <div class="footer">
+        <p>&copy; 2026 QueueLess Pvt. Ltd. | All Rights Reserved</p>
+    </div>
+
+    <script>
+        document.getElementById("register-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const password = document.getElementById("password").value;
+            const confirmpassword = document.getElementById("confirm-password").value;
+            if (password !== confirmpassword) {
+                alert("Password do not match!");
+                return;
+            }
+
+            const existUser = JSON.parse(localStorage.getItem("user"));
+            if (existUser && existUser.email === document.getElementById("email").value) {
+                alert("Email already registered...");
+                return;
+            }
+
+            const user = {
+                fullName: document.getElementById("full-name").value,
+                mobileNumber: document.getElementById("mobile-number").value,
+                email: document.getElementById("email").value,
+                password: document.getElementById("password").value
+            };
+
+            localStorage.setItem("user", JSON.stringify(user));
+            alert("Registration successful! You can now log in.");
+            window.location.href = "login.html";
+        });
+
+
+
+    </script>
+
+</body>
+
+</html>

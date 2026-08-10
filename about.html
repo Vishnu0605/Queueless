@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueLess | About Us</title>
+    <link rel="icon" href="qlogo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        body {
+            background-image: url("bg-login.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            color: #1F2937;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 45px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #2559ca;
+            font-size: 12px;
+        }
+
+        .logo img {
+            margin-right: 3px;
+        }
+
+        nav {
+            display: flex;
+            font-family: "Poppins", sans-serif;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 25px;
+            color: #1F2937;
+            font-family: "Poppins", sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #2563EB;
+            text-decoration: underline;
+        }
+
+        nav a.active {
+            color: #2563EB;
+        }
+
+        .hero {
+            width: 90%;
+            min-height: 500px;
+            margin: 40px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-content {
+            width: 50%;
+        }
+
+        .small-title,
+        .section-title {
+            color: #2563EB;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span,
+        .about-content h2 span,
+        .why-section h2 span,
+        .works-section h2 span {
+            color: #2563EB;
+        }
+
+        .hero-text {
+            max-width: 550px;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #64748B;
+            margin-bottom: 30px;
+        }
+
+        .hero button,
+        .cta button {
+            border: none;
+            padding: 13px 28px;
+            border-radius: 8px;
+            background: #2563EB;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover,
+        .cta button:hover {
+            background: #1D4ED8;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 550px;
+            border-radius: 20px;
+        }
+
+        .about-section {
+            width: 90%;
+            margin: 80px auto;
+            display: flex;
+            align-items: center;
+            gap: 70px;
+        }
+
+        .about-image {
+            width: 45%;
+            margin-left: 60px;
+        }
+
+        .about-image img {
+            width: 70%;
+            border-radius: 20px;
+        }
+
+        .about-content {
+            width: 55%;
+        }
+
+        .about-content h2,
+        .why-section h2,
+        .works-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #64748B;
+            margin-bottom: 15px;
+        }
+
+        .mission-section {
+            width: 90%;
+            margin: 80px auto;
+            display: flex;
+            gap: 30px;
+        }
+
+        .mission-card {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid #E5E7EB;
+            transition: 0.3s;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.15);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #EFF6FF;
+            border-radius: 12px;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .mission-card h2 {
+            margin-bottom: 15px;
+        }
+
+        .mission-card p {
+            color: #64748B;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .why-section {
+            width: 90%;
+            margin: 100px auto;
+            text-align: center;
+        }
+
+        .section-description {
+            color: #64748B;
+            margin: auto;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 16px;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.14);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            margin: auto;
+            margin-bottom: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EFF6FF;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .works-section {
+            width: 90%;
+            margin: 100px auto;
+            text-align: center;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: #2563EB;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .stats-section {
+            width: 90%;
+            margin: 80px auto;
+            padding: 45px 30px;
+            background: linear-gradient(135deg,
+                    #EFF6FF,
+                    #DBEAFE);
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+        }
+
+
+        .stat h2 {
+            color: #2563EB;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .stat p {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .cta {
+            width: 90%;
+            margin: 80px auto;
+            padding: 45px;
+            border-radius: 20px;
+            background: #1E40AF;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .cta h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .cta p {
+            color: #DBEAFE;
+        }
+
+        .cta button {
+            background: white;
+            color: #1E40AF;
+            min-width: 150px;
+        }
+
+        .cta button:hover {
+            background: #EFF6FF;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 35px;
+        }
+
+        @media (max-width: 568px) {
+            header {
+                flex-direction: row;
+                align-items: center;
+                text-align: center;
+                padding: 15px;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: nowrap;
+                justify-content: center;
+                gap: 7px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 12px;
+            }
+
+            .hero {
+                width: 92%;
+                margin-top: 30px;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .hero-text {
+                font-size: 14px;
+            }
+
+            .about-section {
+                width: 95%;
+                margin: 60px auto;
+            }
+
+            .about-image {
+                width: 100%;
+                margin-left: 30px;
+            }
+
+            .about-content {
+                width: 100%;
+            }
+
+            .about-content h2,
+            .why-section h2,
+            .works-section h2 {
+                font-size: 25px;
+            }
+
+            .mission-section {
+                width: 92%;
+                flex-direction: column;
+            }
+
+            .why-section {
+                width: 92%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-section {
+                width: 92%;
+                grid-template-columns: 1fr 1fr;
+                padding: 30px 15px;
+            }
+
+            .stat h2 {
+                font-size: 23px;
+            }
+
+            .cta {
+                width: 92%;
+                flex-direction: column;
+                text-align: center;
+                padding: 35px 20px;
+            }
+
+            .cta h2 {
+                font-size: 23px;
+            }
+
+            .footer {
+                text-align: center;
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="qlogo.png" width="50px">
+            <h1>less</h1>
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="profile.html">Profile</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="small-title">ABOUT QUEUELESS</p>
+            <h1>
+                Making Banking
+                <span>Faster & Smarter</span>
+            </h1>
+
+            <p class="hero-text">
+                A smarter way to manage your banking visits,
+                book your service slot, and skip unnecessary waiting.
+            </p>
+            <button onclick="bookSlot()">
+                Book a Slot
+            </button>
+        </div>
+        <div class="hero-image">
+            <img src="aboutqueue.png" alt="QueueLess Banking">
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="about-image">
+            <img src="whowe.png" alt="Digital Queue Management">
+        </div>
+        <div class="about-content">
+            <p class="section-title">WHO WE ARE</p>
+            <h2>A Better Way to <span>Experience Banking</span></h2>
+            <p>
+                QueueLess is designed to provide a faster and more convenient
+                banking experience.
+            </p>
+            <p>
+                The platform enables customers to book slots,
+                receive digital tokens, and track their position.
+                This helps customers plan their visit
+                better and spend less time waiting at the bank.
+            </p>
+            <p>
+                With QueueLess, banking becomes more organized,
+                transparent, and customer-friendly.
+            </p>
+        </div>
+    </section>
+
+    <section class="mission-section">
+        <div class="mission-card">
+            <div class="icon">🎯</div>
+            <h2>Our Mission</h2>
+            <p>
+                QueueLess is a digital queue management solution designed to provide a faster and more convenient
+                banking experience.
+                The platform enables customers to book service slots, receive digital tokens, and track their queue
+                position in real
+                time. By reducing unnecessary waiting and providing clear information about queue progress, QueueLess
+                helps create a
+                more organized and customer-friendly banking environment.
+            </p>
+        </div>
+        <div class="mission-card">
+            <div class="icon">🚀</div>
+            <h2>Our Vision</h2>
+            <p>
+                Our vision is to create a smarter and more efficient
+                banking environment where customers can manage their
+                visits conveniently and receive services with minimal
+                waiting.
+            </p>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <p class="section-title">WHY QUEUELESS</p>
+        <h2>
+            Designed Around
+            <span>Customers</span>
+        </h2>
+        <p class="section-description">
+            QueueLess focuses on making every banking visit
+            simple, predictable, and convenient.
+        </p>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">🎫</div>
+                <h3>Digital Token</h3>
+                <p>
+                    Receive a digital token instantly
+                    after booking your service slot.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Save Time</h3>
+                <p>
+                    Reduce unnecessary waiting and
+                    plan your bank visit efficiently.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Live Queue</h3>
+                <p>
+                    Track your queue position and
+                    estimated waiting time in real time.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Easy to Use</h3>
+                <p>
+                    A simple and user-friendly interface
+                    makes booking quick and easy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="works-section">
+        <p class="section-title">HOW IT WORKS</p>
+        <h2>
+            Simple Steps.
+            <span>Less Waiting.</span>
+        </h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">
+                    01
+                </div>
+                <h3>Login</h3>
+                <p>
+                    Login to your QueueLess account
+                    to access banking services.
+                </p>
+            </div>
+            <div class="step">
+                <div class="step-number">
+                    02
+                </div>
+                <h3>Book a Slot</h3>
+                <p>
+                    Select your required banking service
+                    and choose a convenient time slot.
+                </p>
+            </div>
+            <div class="step">
+                <div class="step-number">
+                    03
+                </div>
+                <h3>Get Token</h3>
+                <p>
+                    Receive your digital token after
+                    successfully booking the slot.
+                </p>
+            </div>
+            <div class="step">
+                <div class="step-number">
+                    04
+                </div>
+                <h3>Track Queue</h3>
+                <p>
+                    Monitor the live queue and visit
+                    the bank when your turn is near.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Online Access</p>
+        </div>
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Digital Booking</p>
+        </div>
+        <div class="stat">
+            <h2>Real-Time</h2>
+            <p>Queue Tracking</p>
+        </div>
+        <div class="stat">
+            <h2>Easy</h2>
+            <p>To Use</p>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div>
+            <h2>
+                Ready to Make Your Banking Visit Easier?
+            </h2>
+            <p>
+                Book your service slot and spend less time waiting.
+            </p>
+        </div>
+        <button onclick="bookSlot()">
+            Book Your Slot
+        </button>
+    </section>
+    <hr>
+
+    <footer class="footer">
+        <p>&copy; 2026 QueueLess. All Rights Reserved.</p>
+    </footer>
+
+
+    <script>
+        function bookSlot() {
+            let loginStatus = localStorage.getItem("logined");
+            if (loginStatus === "true") {
+                window.location.href = "bookslot.html";
+            } else {
+                window.location.href = "login.html";
+            }
+        }
+        function logout() {
+            let confirmLogout = confirm(
+                "Are you sure you want to logout?"
+            );
+            if (confirmLogout) {
+                localStorage.removeItem("logined");
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
